@@ -1,0 +1,13 @@
+Godot Engine v4.2.2.stable.official [1507d4241]
+OS: Windows 11 (build 22631) - Vulkan 1.3.260
+Timestamp: 2024-05-11T09:15:30Z
+Thread ID: 4102
+Error Code: ERR_SCRIPT_FAILED (0x80000010)
+
+SCRIPT ERROR: Invalid get index 'health' (on base: 'null instance').
+          at: _on_area_2d_body_entered (res://scripts/player/player_controller.gd:84)
+GDScript Stack Trace:
+  [0] res://scripts/player/player_controller.gd:84 in function '_on_area_2d_body_entered'
+  [1] res://scripts/enemies/boss_ai.gd:142 in function 'apply_damage'
+  [2] res://scripts/core/game_manager.gd:210 in function 'trigger_event'
+  [3] res://scripts/core/main.gd:45 in function '_ready'

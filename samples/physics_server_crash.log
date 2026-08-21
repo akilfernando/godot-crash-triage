@@ -1,0 +1,14 @@
+Godot Engine v4.2.1.stable.official [d48bda40f]
+OS: Linux 6.5.0-28-generic (Ubuntu 22.04 LTS) - X11 - Vulkan 1.3.239
+Timestamp: 2024-05-13T11:05:44Z
+Thread ID: 0x7f9984df9700
+Error Code: ERR_OUT_OF_MEMORY (0x80000001)
+
+CRASH REPORT: PhysicsServer3D thread worker boundary corruption.
+===================================================================
+At: servers/physics_3d/godot_physics_server_3d.cpp:891: step()
+Stack Trace:
+  [0] GodotSpace3D::solve_constraints(double delta) at /home/runner/work/godot/godot/servers/physics_3d/godot_space_3d.cpp:891 (0x00007f9990123400)
+  [1] GodotPhysicsServer3D::step(double delta) at /home/runner/work/godot/godot/servers/physics_3d/godot_physics_server_3d.cpp:320 (0x00007f9990125810)
+  [2] PhysicsServer3DWrapMT::_thread_callback(void* p_ud) at /home/runner/work/godot/godot/servers/physics_3d/physics_server_3d_wrap_mt.cpp:104 (0x00007f99901402a0)
+  [3] Thread::callback(void* p_ud) at /home/runner/work/godot/godot/core/os/thread.cpp:78 (0x00007f998f980120)

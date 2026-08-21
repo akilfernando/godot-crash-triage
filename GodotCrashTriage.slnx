@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GodotCrashTriage.Cli/GodotCrashTriage.Cli.csproj" />
+    <Project Path="src/GodotCrashTriage.Core/GodotCrashTriage.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GodotCrashTriage.Tests/GodotCrashTriage.Tests.csproj" />
+  </Folder>
+</Solution>

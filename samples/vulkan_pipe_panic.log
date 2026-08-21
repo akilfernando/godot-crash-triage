@@ -1,0 +1,15 @@
+Godot Engine v4.1.3.stable.official [b010530d1]
+OS: Windows 10 (build 19045) - Vulkan 1.3.224
+Timestamp: 2024-05-12T18:40:12Z
+Thread ID: 0x00001bc4
+Error Code: ERR_CANT_CREATE (0x80000005)
+
+VK_ERROR_DEVICE_LOST: RenderingDevice Vulkan pipeline compilation panic!
+===================================================================
+At: drivers/vulkan/rendering_device_vulkan.cpp:2184: pipeline_create()
+Stack Trace:
+  [0] RenderingDeviceVulkan::pipeline_create(RenderingDeviceVulkan::PipelineCache*) at C:\Users\builder\godot\drivers\vulkan\rendering_device_vulkan.cpp:2184 (0x00007ff6a2a11048)
+  [1] RendererRD::MaterialStorage::_shader_get_pipeline(RendererRD::MaterialStorage::Shader*) at C:\Users\builder\godot\servers\rendering\renderer_rd\storage_rd\material_storage.cpp:1102 (0x00007ff6a2b84290)
+  [2] RendererSceneRenderRD::_render_scene(RendererSceneRenderRD::RenderData*) at C:\Users\builder\godot\servers\rendering\renderer_rd\renderer_scene_render_rd.cpp:3412 (0x00007ff6a2c10920)
+  [3] RenderingServerDefault::_draw(bool) at C:\Users\builder\godot\servers\rendering\rendering_server_default.cpp:301 (0x00007ff6a2d040a0)
+  [4] Main::iteration() at C:\Users\builder\godot\main\main.cpp:2855 (0x00007ff6a1e05310)
