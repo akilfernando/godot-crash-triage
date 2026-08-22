@@ -12,3 +12,4 @@ C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\
 C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\obj\Debug\net8.0\godot_triage_engine.pdb
 C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\obj\Debug\net8.0\godot_triage_engine.genruntimeconfig.cache
 C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\obj\Debug\net8.0\ref\godot_triage_engine.dll
+C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\obj\Debug\net8.0\godot_triage_engine.sourcelink.json

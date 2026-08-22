@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("godot_triage_engine")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+86b58599b6f2864e4add66750bce72e69066dcde")]
 [assembly: System.Reflection.AssemblyProductAttribute("godot_triage_engine")]
 [assembly: System.Reflection.AssemblyTitleAttribute("godot_triage_engine")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

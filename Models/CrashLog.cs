@@ -110,7 +110,7 @@ namespace GodotTriageEngine.Models
     public class TriageOutputReport
     {
         [JsonPropertyName("engine_version")]
-        public string EngineVersion { get; set; } = "Godot 4.3 .NET (C#) / OSSGameBench Core";
+        public string EngineVersion { get; set; } = "Godot 4.3 .NET C# (Synthetic Failure Testbed)";
 
         [JsonPropertyName("analysis_timestamp")]
         public string AnalysisTimestamp { get; set; } = DateTime.UtcNow.ToString("o");
@@ -124,14 +124,8 @@ namespace GodotTriageEngine.Models
         [JsonPropertyName("deduplication_success_rate")]
         public double DeduplicationSuccessRate { get; set; }
 
-        [JsonPropertyName("precision_metrics")]
-        public Dictionary<string, double> PrecisionMetrics { get; set; } = new();
-
-        [JsonPropertyName("recall_metrics")]
-        public Dictionary<string, double> RecallMetrics { get; set; } = new();
-
-        [JsonPropertyName("f1_score")]
-        public double F1Score { get; set; }
+        [JsonPropertyName("evaluation_notes")]
+        public string EvaluationNotes { get; set; } = "Synthetic benchmark evaluation: tests memory-independent deduplication on simulated Godot 4 failure streams.";
 
         [JsonPropertyName("crash_clusters")]
         public List<CrashCluster> CrashClusters { get; set; } = new();

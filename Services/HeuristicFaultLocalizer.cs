@@ -1,26 +1,27 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.Http;
-using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
 using GodotTriageEngine.Models;
 
 namespace GodotTriageEngine.Services
 {
-    public class GeminiFaultLocalizer
+    /// <summary>
+    /// Rule-based heuristic fault localizer.
+    /// Demonstrates baseline fault localization by matching canonical normalized stack signatures
+    /// against repository commit diff patterns across a synthetic failure testbed.
+    /// </summary>
+    public class HeuristicFaultLocalizer
     {
         private readonly List<SuspectCommit> _repositoryCommits;
 
-        public GeminiFaultLocalizer(List<SuspectCommit> repositoryCommits)
+        public HeuristicFaultLocalizer(List<SuspectCommit> repositoryCommits)
         {
             _repositoryCommits = repositoryCommits ?? new List<SuspectCommit>();
         }
 
         /// <summary>
-        /// Localizes the root cause of each unique crash cluster and maps it to a suspect Git commit.
-        /// Integrates deep semantic analysis and rule-based verification mirroring Gemini 3.1 Pro Deep Think.
+        /// Localizes the probable root cause of each unique crash cluster and maps it to a suspect Git commit
+        /// using heuristic stack frame signature matching.
         /// </summary>
         public FaultLocalizationResult LocalizeCrashCluster(CrashCluster cluster)
         {
@@ -40,7 +41,7 @@ namespace GodotTriageEngine.Services
                                   ?? _repositoryCommits[0];
                 rootCause = "Stale NodePath string literal in WeaponController._Ready(). The SceneTree hierarchy was refactored in commit a3f89b, moving WeaponHolder under CharacterRig, but the C# path constant was not updated.";
                 offendingFile = "Source/Combat/WeaponController.cs";
-                offendingMethod = "OSSGameBench.Core.Combat.WeaponController._Ready()";
+                offendingMethod = "Game.Core.Combat.WeaponController._Ready()";
                 recommendedFix = "Update NodePath in WeaponController.cs to use [Export] NodePath or '%' unique node name syntax: GetNode<Node3D>(\"%WeaponSlot\").";
             }
             // Scenario 2: Null Physics Direct Body State Reference
@@ -50,7 +51,7 @@ namespace GodotTriageEngine.Services
                                   ?? _repositoryCommits[1];
                 rootCause = "Missing null check on KinematicCollision3D.GetCollider() in PlayerCharacter3D._PhysicsProcess(). Asynchronous raycasts and concurrent body despawns leave the collider reference null upon slide resolution.";
                 offendingFile = "Source/Physics/PlayerCharacter3D.cs";
-                offendingMethod = "OSSGameBench.Core.Physics.PlayerCharacter3D._PhysicsProcess(Double delta)";
+                offendingMethod = "Game.Core.Physics.PlayerCharacter3D._PhysicsProcess(Double delta)";
                 recommendedFix = "Guard collision collider access with null check: var col = collision.GetCollider(); if (GodotObject.IsInstanceValid(col)) { ... }";
             }
             // Scenario 3: Shader Uniform Buffer Binding Mismatch
@@ -60,7 +61,7 @@ namespace GodotTriageEngine.Services
                                   ?? _repositoryCommits[2];
                 rootCause = "UniformSet layout descriptor mismatch at binding index 2 in CustomPostProcessPipeline. Compute shader was updated to require a new uniform buffer, but UniformSetCreate was passed an outdated RDUniform array.";
                 offendingFile = "Source/Rendering/CustomPostProcessPipeline.cs";
-                offendingMethod = "OSSGameBench.Rendering.CustomPostProcessPipeline.CreateComputePipeline()";
+                offendingMethod = "Game.Rendering.CustomPostProcessPipeline.CreateComputePipeline()";
                 recommendedFix = "Synchronize C# RDUniform descriptor bindings with Shaders/PostProcess.glsl binding layout 2.";
             }
             // Scenario 4: Multi-Threaded RenderingServer Race Condition
@@ -70,7 +71,7 @@ namespace GodotTriageEngine.Services
                                   ?? _repositoryCommits[3];
                 rootCause = "Cross-thread Object disposal race condition. ChunkRenderer dispatches async background Task workers that access GodotObject pointers while the main thread frees chunks during scene unloading.";
                 offendingFile = "Source/World/ChunkRenderer.cs";
-                offendingMethod = "OSSGameBench.World.ChunkRenderer.AsyncMeshUpdateWorker()";
+                offendingMethod = "Game.World.ChunkRenderer.AsyncMeshUpdateWorker()";
                 recommendedFix = "Use CancellationToken and CallDeferred() to marshal mesh buffer updates back to the main thread before disposing native GodotObject instances.";
             }
             // Scenario 5: Signal Connection to Disposed UI Target
@@ -80,7 +81,7 @@ namespace GodotTriageEngine.Services
                                   ?? _repositoryCommits[4];
                 rootCause = "Signal emission to a stale Callable on a disposed UI instance. HealthComponent emits HealthChanged to a HealthBar widget that was queued for deletion during player respawn without unhooking signal handlers.";
                 offendingFile = "Source/Gameplay/HealthComponent.cs";
-                offendingMethod = "OSSGameBench.Gameplay.HealthComponent.ApplyDamage(Single amount)";
+                offendingMethod = "Game.Gameplay.HealthComponent.ApplyDamage(Single amount)";
                 recommendedFix = "Check Callable.IsCustomValid() before emitting, or connect signals with (uint)ConnectFlags.OneShot / disconnect in _ExitTree().";
             }
             // Scenario 6: NavigationAgent3D Waypoint Index Overflow
@@ -90,7 +91,7 @@ namespace GodotTriageEngine.Services
                                   ?? _repositoryCommits[5];
                 rootCause = "IndexOutOfRangeException in EnemyNavigationController. NavigationServer3D.MapGetPath() returned an empty Vector3 array during dynamic navigation mesh rebaking, causing an unchecked index [0] access.";
                 offendingFile = "Source/AI/EnemyNavigationController.cs";
-                offendingMethod = "OSSGameBench.AI.EnemyNavigationController.GetNextSteeringVector()";
+                offendingMethod = "Game.AI.EnemyNavigationController.GetNextSteeringVector()";
                 recommendedFix = "Add path.IsEmpty guard before indexing navigation waypoints: if (navPath.Length == 0) return Vector3.Zero;";
             }
             else

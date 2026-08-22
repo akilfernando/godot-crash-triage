@@ -1,23 +1,14 @@
 {
-  "engine_version": "Godot 4.3 .NET C# / OSSGameBench Core",
-  "analysis_timestamp": "2026-08-22T02:26:57.8010548Z",
+  "engine_version": "Godot 4.3 .NET C# (Synthetic Failure Testbed)",
+  "analysis_timestamp": "2026-08-22T06:57:03.6939891Z",
   "total_raw_logs_processed": 50,
   "unique_crash_clusters": 6,
   "deduplication_success_rate": 88,
-  "precision_metrics": {
-    "top_1_precision": 1,
-    "top_3_precision": 1,
-    "mean_reciprocal_rank": 1
-  },
-  "recall_metrics": {
-    "fault_recall": 1,
-    "commit_coverage": 1
-  },
-  "f1_score": 1,
+  "evaluation_notes": "Evaluated on synthetic testbed of 50 logs across 6 failure archetypes.",
   "crash_clusters": [
     {
       "cluster_id": "CLUSTER_01",
-      "canonical_hash": "fefc85dc37370d78",
+      "canonical_hash": "46a368ad03567541",
       "exception_type": "System.NullReferenceException",
       "archetype": "NodePath Resolution Failure (Scene Reparenting)",
       "occurrence_count": 9,
@@ -32,7 +23,7 @@
         "[Godot Engine 4.3.stable.mono.official]",
         "ERROR: Script Error: System.NullReferenceException: NodePath not found: \u0027/root/World/Level_01/Player/WeaponHolder\u0027",
         "at Godot.Node.GetNode[T](NodePath path) in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Node.cs:line 742",
-        "at OSSGameBench.Core.Combat.WeaponController._Ready() in C:/OSSGameBench/Source/Combat/WeaponController.cs:line 58",
+        "at Game.Core.Combat.WeaponController._Ready() in C:/GameProject/Source/Combat/WeaponController.cs:line 58",
         "at Godot.NativeInterop.NativeFuncs.godotsharp_method_bind_ptrcall(IntPtr method, IntPtr instance, IntPtr* args, IntPtr ret)",
         "at Godot.Node._Notification(Int32 what) in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Node.cs:line 1205"
       ],
@@ -41,7 +32,7 @@
     },
     {
       "cluster_id": "CLUSTER_02",
-      "canonical_hash": "66c7eb17ab773d2a",
+      "canonical_hash": "4f0e01970ec12b1c",
       "exception_type": "System.NullReferenceException",
       "archetype": "Null PhysicsDirectBodyState3D Reference in _PhysicsProcess",
       "occurrence_count": 9,
@@ -55,17 +46,17 @@
       "normalized_stack_trace": [
         "[Godot Engine 4.3.stable.mono.official]",
         "CRASH: System.NullReferenceException: Object reference not set to an instance of an object.",
-        "at OSSGameBench.Core.Physics.PlayerCharacter3D._PhysicsProcess(Double delta) in C:/OSSGameBench/Source/Physics/PlayerCharacter3D.cs:line 142",
+        "at Game.Core.Physics.PlayerCharacter3D._PhysicsProcess(Double delta) in C:/GameProject/Source/Physics/PlayerCharacter3D.cs:line 142",
         "at Godot.KinematicCollision3D.GetCollider() in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/KinematicCollision3D.cs:line 88",
         "at Godot.NativeInterop.NativeFuncs.godotsharp_internal_physics_step(IntPtr bodyState, Double delta)",
         "at Godot.PhysicsServer3D.Step(Double step) in /root/godot/servers/physics_3d/godot_physics_server_3d.cpp:line 320"
       ],
-      "top_frame": "OSSGameBench.Core.Physics.PlayerCharacter3D._PhysicsProcess",
+      "top_frame": "Game.Core.Physics.PlayerCharacter3D._PhysicsProcess",
       "ground_truth_commit": "c4d7e2a9b8f1035768249153b6c7d8e9f0a1b2c3"
     },
     {
       "cluster_id": "CLUSTER_03",
-      "canonical_hash": "5bde78bc781164f9",
+      "canonical_hash": "5cedf9031c65504f",
       "exception_type": "Godot.EngineException",
       "archetype": "Shader Uniform Buffer Layout Binding Mismatch",
       "occurrence_count": 8,
@@ -80,8 +71,8 @@
         "[Godot Engine 4.3.stable.mono.official]",
         "ERROR: RenderingServer: UniformSet creation failed: Uniform at binding 2 type does not match shader descriptor.",
         "at Godot.RenderingServer.UniformSetCreate(Rid uniformSet, Array uniforms, Rid shader, Int32 shaderSet) in /root/godot/servers/rendering/rendering_server_default.cpp:line 1845",
-        "at OSSGameBench.Rendering.CustomPostProcessPipeline.CreateComputePipeline() in C:/OSSGameBench/Source/Rendering/CustomPostProcessPipeline.cs:line 94",
-        "at OSSGameBench.Rendering.PostProcessManager.Initialize(RenderingDevice rd) in C:/OSSGameBench/Source/Rendering/PostProcessManager.cs:line 45",
+        "at Game.Rendering.CustomPostProcessPipeline.CreateComputePipeline() in C:/GameProject/Source/Rendering/CustomPostProcessPipeline.cs:line 94",
+        "at Game.Rendering.PostProcessManager.Initialize(RenderingDevice rd) in C:/GameProject/Source/Rendering/PostProcessManager.cs:line 45",
         "at Godot.SubViewport._Draw() in /root/godot/scene/main/viewport.cpp:line 412"
       ],
       "top_frame": "binding 2 type does not match shader descriptor.",
@@ -89,7 +80,7 @@
     },
     {
       "cluster_id": "CLUSTER_04",
-      "canonical_hash": "d2139011cce107d8",
+      "canonical_hash": "6432a77a9228a4b0",
       "exception_type": "System.ObjectDisposedException",
       "archetype": "Multi-Threaded RenderingServer Race Condition on Scene Unload",
       "occurrence_count": 8,
@@ -104,7 +95,7 @@
         "[Godot Engine 4.3.stable.mono.official]",
         "FATAL: System.ObjectDisposedException: Cannot access a disposed Godot Object. Object name: \u0027TerrainMeshInstance3D\u0027.",
         "at Godot.NativeInterop.NativeFuncs.godotsharp_ref_get_object(IntPtr ptr) in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/NativeInterop/NativeFuncs.cs:line 310",
-        "at OSSGameBench.World.ChunkRenderer.AsyncMeshUpdateWorker() in C:/OSSGameBench/Source/World/ChunkRenderer.cs:line 215",
+        "at Game.World.ChunkRenderer.AsyncMeshUpdateWorker() in C:/GameProject/Source/World/ChunkRenderer.cs:line 215",
         "at System.Threading.Tasks.Task.Execute()",
         "at System.Threading.ThreadPoolWorkQueue.Dispatch()"
       ],
@@ -113,7 +104,7 @@
     },
     {
       "cluster_id": "CLUSTER_05",
-      "canonical_hash": "413e8b6a337927b7",
+      "canonical_hash": "a2cfe4a7e9934f22",
       "exception_type": "Godot.SignalException",
       "archetype": "Signal Emission to Disposed UI Callable Target",
       "occurrence_count": 8,
@@ -128,8 +119,8 @@
         "[Godot Engine 4.3.stable.mono.official]",
         "ERROR: Error calling from signal \u0027HealthChanged\u0027 to callable: Callable::call failed. Object instance was already queued for deletion.",
         "at Godot.GodotObject.EmitSignal(StringName signal, Variant args) in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GodotObject.cs:line 412",
-        "at OSSGameBench.Gameplay.HealthComponent.ApplyDamage(Single amount) in C:/OSSGameBench/Source/Gameplay/HealthComponent.cs:line 82",
-        "at OSSGameBench.Gameplay.DamageTrigger._OnBodyEntered(Node3D body) in C:/OSSGameBench/Source/Gameplay/DamageTrigger.cs:line 34",
+        "at Game.Gameplay.HealthComponent.ApplyDamage(Single amount) in C:/GameProject/Source/Gameplay/HealthComponent.cs:line 82",
+        "at Game.Gameplay.DamageTrigger._OnBodyEntered(Node3D body) in C:/GameProject/Source/Gameplay/DamageTrigger.cs:line 34",
         "at Godot.Area3D._OnBodyEntered(Rid bodyRid, Node3D body, Int32 bodyShapeIndex, Int32 localShapeIndex)"
       ],
       "top_frame": "Godot.GodotObject.EmitSignal",
@@ -137,7 +128,7 @@
     },
     {
       "cluster_id": "CLUSTER_06",
-      "canonical_hash": "611c7c77532d45f6",
+      "canonical_hash": "b00640abbb287e66",
       "exception_type": "System.IndexOutOfRangeException",
       "archetype": "NavigationAgent3D Empty Path Waypoint Index Overflow",
       "occurrence_count": 8,
@@ -151,12 +142,12 @@
       "normalized_stack_trace": [
         "[Godot Engine 4.3.stable.mono.official]",
         "CRASH: System.IndexOutOfRangeException: Index was outside the bounds of the array during NavigationMesh recalculation.",
-        "at OSSGameBench.AI.EnemyNavigationController.GetNextSteeringVector() in C:/OSSGameBench/Source/AI/EnemyNavigationController.cs:line 118",
-        "at OSSGameBench.AI.EnemyNavigationController._PhysicsProcess(Double delta) in C:/OSSGameBench/Source/AI/EnemyNavigationController.cs:line 64",
+        "at Game.AI.EnemyNavigationController.GetNextSteeringVector() in C:/GameProject/Source/AI/EnemyNavigationController.cs:line 118",
+        "at Game.AI.EnemyNavigationController._PhysicsProcess(Double delta) in C:/GameProject/Source/AI/EnemyNavigationController.cs:line 64",
         "at Godot.NavigationAgent3D.GetNextPathPosition() in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/NavigationAgent3D.cs:line 204",
         "at Godot.NavigationServer3D.MapGetPath(Rid map, Vector3 origin, Vector3 destination, Boolean optimize) in /root/godot/servers/navigation/navigation_server_3d.cpp:line 512"
       ],
-      "top_frame": "OSSGameBench.AI.EnemyNavigationController.GetNextSteeringVector",
+      "top_frame": "Game.AI.EnemyNavigationController.GetNextSteeringVector",
       "ground_truth_commit": "d8e9f01a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e"
     }
   ],
@@ -166,10 +157,10 @@
       "exception_type": "System.NullReferenceException",
       "root_cause_diagnosis": "Stale NodePath string literal in WeaponController._Ready(). The SceneTree hierarchy was refactored in commit a3f89b, moving WeaponHolder under CharacterRig, but the C# path constant was not updated.",
       "offending_source_file": "Source/Combat/WeaponController.cs",
-      "offending_method": "OSSGameBench.Core.Combat.WeaponController._Ready()",
+      "offending_method": "Game.Core.Combat.WeaponController._Ready()",
       "suspected_commit": {
         "commit_hash": "a3f89b1c7d2e4f5061728394a5b6c7d8e9f01234",
-        "author": "Alex Mercer \u003Calex.mercer@quest-research.org\u003E",
+        "author": "Alex Mercer \u003Calex@example.com\u003E",
         "commit_message": "refactor(scene): move WeaponHolder node under CharacterRig hierarchy",
         "timestamp": "2026-08-15T14:22:10Z",
         "modified_files": [
@@ -187,10 +178,10 @@
       "exception_type": "System.NullReferenceException",
       "root_cause_diagnosis": "Missing null check on KinematicCollision3D.GetCollider() in PlayerCharacter3D._PhysicsProcess(). Asynchronous raycasts and concurrent body despawns leave the collider reference null upon slide resolution.",
       "offending_source_file": "Source/Physics/PlayerCharacter3D.cs",
-      "offending_method": "OSSGameBench.Core.Physics.PlayerCharacter3D._PhysicsProcess(Double delta)",
+      "offending_method": "Game.Core.Physics.PlayerCharacter3D._PhysicsProcess(Double delta)",
       "suspected_commit": {
         "commit_hash": "c4d7e2a9b8f1035768249153b6c7d8e9f0a1b2c3",
-        "author": "Devon Vance \u003Cdevon.vance@quest-research.org\u003E",
+        "author": "Devon Vance \u003Cdevon@example.com\u003E",
         "commit_message": "feat(physics): implement asynchronous raycast sweep for character movement",
         "timestamp": "2026-08-16T09:45:00Z",
         "modified_files": [
@@ -207,10 +198,10 @@
       "exception_type": "Godot.EngineException",
       "root_cause_diagnosis": "UniformSet layout descriptor mismatch at binding index 2 in CustomPostProcessPipeline. Compute shader was updated to require a new uniform buffer, but UniformSetCreate was passed an outdated RDUniform array.",
       "offending_source_file": "Source/Rendering/CustomPostProcessPipeline.cs",
-      "offending_method": "OSSGameBench.Rendering.CustomPostProcessPipeline.CreateComputePipeline()",
+      "offending_method": "Game.Rendering.CustomPostProcessPipeline.CreateComputePipeline()",
       "suspected_commit": {
         "commit_hash": "f9a8b7c6d5e4f32109876543210fedcba9876543",
-        "author": "Elena Rostova \u003Celena.rostova@quest-research.org\u003E",
+        "author": "Elena Rostova \u003Celena@example.com\u003E",
         "commit_message": "feat(rendering): add chromatic aberration and vignette compute shader",
         "timestamp": "2026-08-17T18:12:44Z",
         "modified_files": [
@@ -228,10 +219,10 @@
       "exception_type": "System.ObjectDisposedException",
       "root_cause_diagnosis": "Cross-thread Object disposal race condition. ChunkRenderer dispatches async background Task workers that access GodotObject pointers while the main thread frees chunks during scene unloading.",
       "offending_source_file": "Source/World/ChunkRenderer.cs",
-      "offending_method": "OSSGameBench.World.ChunkRenderer.AsyncMeshUpdateWorker()",
+      "offending_method": "Game.World.ChunkRenderer.AsyncMeshUpdateWorker()",
       "suspected_commit": {
         "commit_hash": "e1f2a3b4c5d6e7f809182736455463728190a1b2",
-        "author": "Marcus Thorne \u003Cmarcus.thorne@quest-research.org\u003E",
+        "author": "Marcus Thorne \u003Cmarcus@example.com\u003E",
         "commit_message": "perf(world): offload voxel chunk mesh generation to background Task workers",
         "timestamp": "2026-08-18T11:05:22Z",
         "modified_files": [
@@ -248,10 +239,10 @@
       "exception_type": "Godot.SignalException",
       "root_cause_diagnosis": "Signal emission to a stale Callable on a disposed UI instance. HealthComponent emits HealthChanged to a HealthBar widget that was queued for deletion during player respawn without unhooking signal handlers.",
       "offending_source_file": "Source/Gameplay/HealthComponent.cs",
-      "offending_method": "OSSGameBench.Gameplay.HealthComponent.ApplyDamage(Single amount)",
+      "offending_method": "Game.Gameplay.HealthComponent.ApplyDamage(Single amount)",
       "suspected_commit": {
         "commit_hash": "b2c3d4e5f6a7b8c90123456789abcdef01234567",
-        "author": "Sophia Chen \u003Csophia.chen@quest-research.org\u003E",
+        "author": "Sophia Chen \u003Csophia@example.com\u003E",
         "commit_message": "ui(hud): recreate player health bar widget on scene respawn",
         "timestamp": "2026-08-19T16:30:15Z",
         "modified_files": [
@@ -269,10 +260,10 @@
       "exception_type": "System.IndexOutOfRangeException",
       "root_cause_diagnosis": "IndexOutOfRangeException in EnemyNavigationController. NavigationServer3D.MapGetPath() returned an empty Vector3 array during dynamic navigation mesh rebaking, causing an unchecked index [0] access.",
       "offending_source_file": "Source/AI/EnemyNavigationController.cs",
-      "offending_method": "OSSGameBench.AI.EnemyNavigationController.GetNextSteeringVector()",
+      "offending_method": "Game.AI.EnemyNavigationController.GetNextSteeringVector()",
       "suspected_commit": {
         "commit_hash": "d8e9f01a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e",
-        "author": "Liam O\u0027Connor \u003Cliam.oconnor@quest-research.org\u003E",
+        "author": "Liam O\u0027Connor \u003Cliam@example.com\u003E",
         "commit_message": "ai(navigation): optimize waypoint path stepping for patrol agents",
         "timestamp": "2026-08-20T08:14:50Z",
         "modified_files": [

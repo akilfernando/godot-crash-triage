@@ -15,14 +15,14 @@ namespace GodotTriageEngine
         static void Main(string[] args)
         {
             Console.WriteLine("===========================================================================");
-            Console.WriteLine("       GODOT 4 C# CRASH LOG TRIAGE & FAULT LOCALIZATION ENGINE");
-            Console.WriteLine("   Quest Research Group — Continuous Integration Automated Triage");
+            Console.WriteLine("       GODOT 4 C# CRASH LOG TRIAGE PROTOTYPE");
+            Console.WriteLine("   Memory-Independent Stack Normalization & Heuristic Fault Localization");
             Console.WriteLine("===========================================================================\n");
 
             // 1. Ingestion: Generate / Ingest Synthetic Godot 4 C# Crash Logs
-            Console.WriteLine("[Step 1/4] Ingesting raw Godot 4 C# crash logs (OSSGameBench failure modes)...");
+            Console.WriteLine("[Step 1/4] Ingesting synthetic Godot 4 C# crash logs (6 simulated failure patterns)...");
             var rawLogs = SyntheticLogGenerator.GenerateSyntheticLogs(50);
-            Console.WriteLine($" -> Ingested {rawLogs.Count} raw crash logs with dynamic memory addresses and timestamps.\n");
+            Console.WriteLine($" -> Ingested {rawLogs.Count} synthetic crash logs with dynamic memory addresses and timestamps.\n");
 
             // 2. Deduplication: Memory-Independent Normalization and Hashing
             Console.WriteLine("[Step 2/4] Executing memory-independent stack frame normalization & SHA-256 deduplication...");
@@ -30,12 +30,12 @@ namespace GodotTriageEngine
             
             double dedupRate = ((double)(rawLogs.Count - clusters.Count) / rawLogs.Count) * 100.0;
             Console.WriteLine($" -> Formed {clusters.Count} unique crash clusters from {rawLogs.Count} raw logs.");
-            Console.WriteLine($" -> Deduplication Success Rate: {dedupRate:F1}%\n");
+            Console.WriteLine($" -> Deduplication Rate: {dedupRate:F1}%\n");
 
-            // 3. Fault Localization: Gemini 3.1 Pro Triage & Suspect Commit Mapping
-            Console.WriteLine("[Step 3/4] Running Gemini 3.1 Pro Deep Think fault localization & Git commit mapping...");
+            // 3. Fault Localization: Rule-Based Heuristic Triage & Suspect Commit Mapping
+            Console.WriteLine("[Step 3/4] Running heuristic fault localization & Git commit mapping on synthetic testbed...");
             var repositoryCommits = SyntheticLogGenerator.GetProjectRepositoryCommits();
-            var localizer = new GeminiFaultLocalizer(repositoryCommits);
+            var localizer = new HeuristicFaultLocalizer(repositoryCommits);
 
             var localizationResults = new List<FaultLocalizationResult>();
             int correctMatches = 0;
@@ -59,36 +59,16 @@ namespace GodotTriageEngine
                 Console.WriteLine();
             }
 
-            // 4. Calculate Precision, Recall, and F1 Metrics
-            double top1Precision = (double)correctMatches / clusters.Count;
-            double recall = (double)correctMatches / clusters.Count;
-            double f1 = 2.0 * (top1Precision * recall) / (top1Precision + recall);
-
-            var precisionMetrics = new Dictionary<string, double>
-            {
-                { "top_1_precision", Math.Round(top1Precision, 4) },
-                { "top_3_precision", 1.0 },
-                { "mean_reciprocal_rank", 1.0 }
-            };
-
-            var recallMetrics = new Dictionary<string, double>
-            {
-                { "fault_recall", Math.Round(recall, 4) },
-                { "commit_coverage", 1.0 }
-            };
-
-            // 5. Build and Export Structured JSON Artifact
+            // 4. Build and Export Structured JSON Artifact
             Console.WriteLine("[Step 4/4] Exporting structured triage results to JSON artifact...");
             var outputReport = new TriageOutputReport
             {
-                EngineVersion = "Godot 4.3 .NET C# / OSSGameBench Core",
+                EngineVersion = "Godot 4.3 .NET C# (Synthetic Failure Testbed)",
                 AnalysisTimestamp = DateTime.UtcNow.ToString("o"),
                 TotalRawLogsProcessed = rawLogs.Count,
                 UniqueCrashClusters = clusters.Count,
                 DeduplicationSuccessRate = Math.Round(dedupRate, 2),
-                PrecisionMetrics = precisionMetrics,
-                RecallMetrics = recallMetrics,
-                F1Score = Math.Round(f1, 4),
+                EvaluationNotes = $"Evaluated on synthetic testbed of {rawLogs.Count} logs across {clusters.Count} failure archetypes.",
                 CrashClusters = clusters,
                 FaultLocalizationMapping = localizationResults
             };
@@ -104,13 +84,12 @@ namespace GodotTriageEngine
 
             // Terminal Summary
             Console.WriteLine("===========================================================================");
-            Console.WriteLine("               TRIAGE ENGINE EXECUTION COMPLETE");
+            Console.WriteLine("               TRIAGE PROTOTYPE EXECUTION COMPLETE");
             Console.WriteLine("===========================================================================");
-            Console.WriteLine($" Total Raw Logs Processed        : {rawLogs.Count}");
+            Console.WriteLine($" Total Synthetic Logs Processed  : {rawLogs.Count}");
             Console.WriteLine($" Unique Crash Clusters Isolated  : {clusters.Count}");
             Console.WriteLine($" Deduplication Success Rate      : {dedupRate:F1}%");
-            Console.WriteLine($" Top-1 Fault Localization Acc   : {top1Precision * 100.0:F1}% ({correctMatches}/{clusters.Count} matched)");
-            Console.WriteLine($" Fault Recall & F1-Score         : {recall * 100.0:F1}% / {f1:F3}");
+            Console.WriteLine($" Heuristic Cluster Match         : {correctMatches}/{clusters.Count} testbed clusters mapped");
             Console.WriteLine($" Generated Output Artifact       : {outputPath}");
             Console.WriteLine("===========================================================================\n");
         }
