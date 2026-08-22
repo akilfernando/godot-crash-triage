@@ -1,0 +1,14 @@
+C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\bin\Debug\net8.0\godot_triage_engine.exe
+C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\bin\Debug\net8.0\godot_triage_engine.deps.json
+C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\bin\Debug\net8.0\godot_triage_engine.runtimeconfig.json
+C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\bin\Debug\net8.0\godot_triage_engine.dll
+C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\bin\Debug\net8.0\godot_triage_engine.pdb
+C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\obj\Debug\net8.0\godot_triage_engine.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\obj\Debug\net8.0\godot_triage_engine.AssemblyInfoInputs.cache
+C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\obj\Debug\net8.0\godot_triage_engine.AssemblyInfo.cs
+C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\obj\Debug\net8.0\godot_triage_engine.csproj.CoreCompileInputs.cache
+C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\obj\Debug\net8.0\godot_triage_engine.dll
+C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\obj\Debug\net8.0\refint\godot_triage_engine.dll
+C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\obj\Debug\net8.0\godot_triage_engine.pdb
+C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\obj\Debug\net8.0\godot_triage_engine.genruntimeconfig.cache
+C:\Users\Akil Fernando\Documents\Projects\Personal\Research\godot_triage_engine\obj\Debug\net8.0\ref\godot_triage_engine.dll
